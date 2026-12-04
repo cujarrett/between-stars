@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Text is a softer green (#a0f2c0) across the editor, syntax and UI.
+
 ## 0.3.0
 
 - Text is green (#54fb98) in the editor, sidebar and terminal.
