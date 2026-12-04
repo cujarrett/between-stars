@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Text is green (#54fb98) in the editor, sidebar and terminal.
+
 ## 0.2.1
 
 - Icon matches the Dusk background.
