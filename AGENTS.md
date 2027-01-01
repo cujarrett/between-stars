@@ -20,4 +20,4 @@ A VS Code color theme. [themes/between-stars.json](./themes/between-stars.json) 
 
 ## Publishing
 
-CI publishes on a push to main and skips when the version is already live. A release is a version bump in `package.json` plus a `CHANGELOG.md` entry. CI needs the `VSCE_PAT` repo secret, an Azure DevOps token with Marketplace publish scope.
+CI publishes on a push to main and skips when the version is already live. A release is a version bump in `package.json` plus a `CHANGELOG.md` entry. It uses trusted publishing (`vsce publish --oidc`), so no token is stored.

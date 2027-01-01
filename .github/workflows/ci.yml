@@ -30,6 +30,9 @@ jobs:
     needs: package
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -39,7 +42,6 @@ jobs:
 
       # --skip-duplicate exits cleanly when this version is already live,
       # so only a version bump in package.json ships.
+      # The Marketplace trusts this repo and workflow, so no token is stored.
       - name: Publish
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce publish --skip-duplicate
+        run: npx --yes @vscode/vsce publish --oidc --skip-duplicate
